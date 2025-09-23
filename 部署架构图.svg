@@ -1,0 +1,293 @@
+<svg width="1600" height="1100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .env-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #2c3e50; }
+      .component-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #2c3e50; }
+      .component-text { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 11px; fill: #7f8c8d; }
+      .port-text { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 10px; fill: #e74c3c; font-weight: bold; }
+      .dev-env { fill: #3498db; stroke: #2980b9; stroke-width: 2; opacity: 0.1; }
+      .prod-env { fill: #2ecc71; stroke: #27ae60; stroke-width: 2; opacity: 0.1; }
+      .frontend { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .backend { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .database { fill: #9b59b6; stroke: #8e44ad; stroke-width: 2; }
+      .cache { fill: #1abc9c; stroke: #16a085; stroke-width: 2; }
+      .proxy { fill: #34495e; stroke: #2c3e50; stroke-width: 2; }
+      .connection { stroke: #95a5a6; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .network { stroke: #e67e22; stroke-width: 3; fill: none; stroke-dasharray: 10,5; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="800" y="40" text-anchor="middle" class="title">宠物商店系统部署架构图</text>
+  
+  <!-- 开发环境 -->
+  <g id="dev-environment">
+    <rect x="50" y="80" width="700" height="450" rx="15" class="dev-env"/>
+    <text x="400" y="110" text-anchor="middle" class="env-title">开发环境 (Development)</text>
+    
+    <!-- 开发机器 -->
+    <rect x="80" y="130" width="640" height="380" rx="10" fill="none" stroke="#2980b9" stroke-width="2" stroke-dasharray="5,5"/>
+    <text x="400" y="155" text-anchor="middle" class="component-title">开发机器 (Windows)</text>
+    
+    <!-- 前端开发服务器 -->
+    <rect x="120" y="180" width="180" height="100" rx="8" class="frontend" opacity="0.3"/>
+    <text x="210" y="205" text-anchor="middle" class="component-title">前端开发服务器</text>
+    <text x="210" y="220" text-anchor="middle" class="component-text">Vite Dev Server</text>
+    <text x="210" y="235" text-anchor="middle" class="component-text">Vue.js 3 + Element Plus</text>
+    <text x="210" y="250" text-anchor="middle" class="component-text">热重载 + HMR</text>
+    <text x="210" y="265" text-anchor="middle" class="port-text">端口: 3002</text>
+    
+    <!-- 后端开发服务器 -->
+    <rect x="320" y="180" width="180" height="100" rx="8" class="backend" opacity="0.3"/>
+    <text x="410" y="205" text-anchor="middle" class="component-title">后端开发服务器</text>
+    <text x="410" y="220" text-anchor="middle" class="component-text">Django Dev Server</text>
+    <text x="410" y="235" text-anchor="middle" class="component-text">Django REST Framework</text>
+    <text x="410" y="250" text-anchor="middle" class="component-text">自动重载</text>
+    <text x="410" y="265" text-anchor="middle" class="port-text">端口: 8085</text>
+    
+    <!-- 开发数据库 -->
+    <rect x="520" y="180" width="180" height="100" rx="8" class="database" opacity="0.3"/>
+    <text x="610" y="205" text-anchor="middle" class="component-title">开发数据库</text>
+    <text x="610" y="220" text-anchor="middle" class="component-text">SQLite</text>
+    <text x="610" y="235" text-anchor="middle" class="component-text">db.sqlite3</text>
+    <text x="610" y="250" text-anchor="middle" class="component-text">本地文件</text>
+    <text x="610" y="265" text-anchor="middle" class="port-text">文件系统</text>
+    
+    <!-- 开发工具 -->
+    <rect x="120" y="300" width="280" height="80" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="260" y="325" text-anchor="middle" class="component-title">开发工具</text>
+    <text x="180" y="345" class="component-text">• IDE: Trae AI</text>
+    <text x="180" y="360" class="component-text">• 版本控制: Git</text>
+    <text x="280" y="345" class="component-text">• 包管理: npm, pip</text>
+    <text x="280" y="360" class="component-text">• 调试工具: DevTools</text>
+    
+    <!-- 本地存储 -->
+    <rect x="420" y="300" width="280" height="80" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="560" y="325" text-anchor="middle" class="component-title">本地存储</text>
+    <text x="480" y="345" class="component-text">• 媒体文件: /media/</text>
+    <text x="480" y="360" class="component-text">• 静态文件: /static/</text>
+    <text x="580" y="345" class="component-text">• 日志文件: /logs/</text>
+    <text x="580" y="360" class="component-text">• 配置文件: settings.py</text>
+    
+    <!-- 开发环境连接 -->
+    <line x1="300" y1="230" x2="320" y2="230" class="connection"/>
+    <text x="310" y="225" class="component-text">API</text>
+    
+    <line x1="500" y1="230" x2="520" y2="230" class="connection"/>
+    <text x="510" y="225" class="component-text">ORM</text>
+  </g>
+  
+  <!-- 生产环境 -->
+  <g id="prod-environment">
+    <rect x="850" y="80" width="700" height="450" rx="15" class="prod-env"/>
+    <text x="1200" y="110" text-anchor="middle" class="env-title">生产环境 (Production)</text>
+    
+    <!-- 负载均衡器 -->
+    <rect x="1050" y="130" width="300" height="60" rx="8" class="proxy" opacity="0.3"/>
+    <text x="1200" y="155" text-anchor="middle" class="component-title">负载均衡器 / 反向代理</text>
+    <text x="1200" y="175" text-anchor="middle" class="component-text">Nginx / Apache</text>
+    
+    <!-- Web服务器集群 -->
+    <rect x="880" y="220" width="280" height="120" rx="8" fill="none" stroke="#27ae60" stroke-width="2"/>
+    <text x="1020" y="245" text-anchor="middle" class="component-title">Web服务器集群</text>
+    
+    <!-- 前端服务器 -->
+    <rect x="900" y="260" width="120" height="70" rx="5" class="frontend" opacity="0.3"/>
+    <text x="960" y="280" text-anchor="middle" class="component-title">前端服务器</text>
+    <text x="960" y="295" text-anchor="middle" class="component-text">Nginx</text>
+    <text x="960" y="310" text-anchor="middle" class="component-text">静态文件</text>
+    <text x="960" y="320" text-anchor="middle" class="port-text">:80/:443</text>
+    
+    <!-- 后端服务器 -->
+    <rect x="1040" y="260" width="120" height="70" rx="5" class="backend" opacity="0.3"/>
+    <text x="1100" y="280" text-anchor="middle" class="component-title">后端服务器</text>
+    <text x="1100" y="295" text-anchor="middle" class="component-text">Gunicorn</text>
+    <text x="1100" y="310" text-anchor="middle" class="component-text">Django</text>
+    <text x="1100" y="320" text-anchor="middle" class="port-text">:8000</text>
+    
+    <!-- 数据库服务器 -->
+    <rect x="1200" y="220" width="320" height="120" rx="8" fill="none" stroke="#27ae60" stroke-width="2"/>
+    <text x="1360" y="245" text-anchor="middle" class="component-title">数据库服务器</text>
+    
+    <!-- 主数据库 -->
+    <rect x="1220" y="260" width="120" height="70" rx="5" class="database" opacity="0.3"/>
+    <text x="1280" y="280" text-anchor="middle" class="component-title">主数据库</text>
+    <text x="1280" y="295" text-anchor="middle" class="component-text">PostgreSQL</text>
+    <text x="1280" y="310" text-anchor="middle" class="component-text">Master</text>
+    <text x="1280" y="320" text-anchor="middle" class="port-text">:5432</text>
+    
+    <!-- 缓存服务器 -->
+    <rect x="1360" y="260" width="120" height="70" rx="5" class="cache" opacity="0.3"/>
+    <text x="1420" y="280" text-anchor="middle" class="component-title">缓存服务器</text>
+    <text x="1420" y="295" text-anchor="middle" class="component-text">Redis</text>
+    <text x="1420" y="310" text-anchor="middle" class="component-text">Session/Cache</text>
+    <text x="1420" y="320" text-anchor="middle" class="port-text">:6379</text>
+    
+    <!-- 文件存储 -->
+    <rect x="880" y="360" width="280" height="80" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="1020" y="385" text-anchor="middle" class="component-title">文件存储</text>
+    <text x="940" y="405" class="component-text">• 静态文件服务</text>
+    <text x="940" y="420" class="component-text">• 媒体文件存储</text>
+    <text x="1060" y="405" class="component-text">• CDN集成</text>
+    <text x="1060" y="420" class="component-text">• 备份策略</text>
+    
+    <!-- 监控与日志 -->
+    <rect x="1200" y="360" width="320" height="80" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="1360" y="385" text-anchor="middle" class="component-title">监控与日志</text>
+    <text x="1260" y="405" class="component-text">• 应用监控</text>
+    <text x="1260" y="420" class="component-text">• 性能监控</text>
+    <text x="1400" y="405" class="component-text">• 日志聚合</text>
+    <text x="1400" y="420" class="component-text">• 错误追踪</text>
+    
+    <!-- 生产环境连接 -->
+    <line x1="1200" y1="190" x2="1020" y2="220" class="connection"/>
+    <line x1="1200" y1="190" x2="1360" y2="220" class="connection"/>
+    
+    <line x1="1020" y1="260" x2="1040" y2="260" class="connection"/>
+    <line x1="1160" y1="295" x2="1220" y2="295" class="connection"/>
+    <line x1="1160" y1="295" x2="1360" y2="295" class="connection"/>
+  </g>
+  
+  <!-- 网络连接 -->
+  <line x1="750" y1="230" x2="850" y2="230" class="network"/>
+  <text x="800" y="225" class="component-title">网络部署</text>
+  
+  <!-- 外部服务 -->
+  <g id="external-services">
+    <rect x="50" y="580" width="1500" height="200" rx="15" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+    <text x="800" y="610" text-anchor="middle" class="env-title">外部服务与集成</text>
+    
+    <!-- 支付服务 -->
+    <rect x="100" y="640" width="180" height="80" rx="8" fill="#ff6b6b" stroke="#e55656" stroke-width="2" opacity="0.3"/>
+    <text x="190" y="665" text-anchor="middle" class="component-title">支付服务</text>
+    <text x="190" y="680" text-anchor="middle" class="component-text">支付宝 / 微信支付</text>
+    <text x="190" y="695" text-anchor="middle" class="component-text">PayPal / Stripe</text>
+    <text x="190" y="710" text-anchor="middle" class="port-text">HTTPS API</text>
+    
+    <!-- 短信服务 -->
+    <rect x="300" y="640" width="180" height="80" rx="8" fill="#4ecdc4" stroke="#45b7aa" stroke-width="2" opacity="0.3"/>
+    <text x="390" y="665" text-anchor="middle" class="component-title">短信服务</text>
+    <text x="390" y="680" text-anchor="middle" class="component-text">阿里云短信</text>
+    <text x="390" y="695" text-anchor="middle" class="component-text">腾讯云短信</text>
+    <text x="390" y="710" text-anchor="middle" class="port-text">REST API</text>
+    
+    <!-- 邮件服务 -->
+    <rect x="500" y="640" width="180" height="80" rx="8" fill="#45b7d1" stroke="#3a9bc1" stroke-width="2" opacity="0.3"/>
+    <text x="590" y="665" text-anchor="middle" class="component-title">邮件服务</text>
+    <text x="590" y="680" text-anchor="middle" class="component-text">SMTP服务器</text>
+    <text x="590" y="695" text-anchor="middle" class="component-text">邮件模板</text>
+    <text x="590" y="710" text-anchor="middle" class="port-text">SMTP:587</text>
+    
+    <!-- 对象存储 -->
+    <rect x="700" y="640" width="180" height="80" rx="8" fill="#96ceb4" stroke="#85b8a3" stroke-width="2" opacity="0.3"/>
+    <text x="790" y="665" text-anchor="middle" class="component-title">对象存储</text>
+    <text x="790" y="680" text-anchor="middle" class="component-text">阿里云OSS</text>
+    <text x="790" y="695" text-anchor="middle" class="component-text">AWS S3</text>
+    <text x="790" y="710" text-anchor="middle" class="port-text">HTTPS API</text>
+    
+    <!-- CDN服务 -->
+    <rect x="900" y="640" width="180" height="80" rx="8" fill="#feca57" stroke="#ff9ff3" stroke-width="2" opacity="0.3"/>
+    <text x="990" y="665" text-anchor="middle" class="component-title">CDN服务</text>
+    <text x="990" y="680" text-anchor="middle" class="component-text">阿里云CDN</text>
+    <text x="990" y="695" text-anchor="middle" class="component-text">CloudFlare</text>
+    <text x="990" y="710" text-anchor="middle" class="port-text">全球节点</text>
+    
+    <!-- 监控服务 -->
+    <rect x="1100" y="640" width="180" height="80" rx="8" fill="#a29bfe" stroke="#6c5ce7" stroke-width="2" opacity="0.3"/>
+    <text x="1190" y="665" text-anchor="middle" class="component-title">监控服务</text>
+    <text x="1190" y="680" text-anchor="middle" class="component-text">Sentry</text>
+    <text x="1190" y="695" text-anchor="middle" class="component-text">New Relic</text>
+    <text x="1190" y="710" text-anchor="middle" class="port-text">Agent/API</text>
+    
+    <!-- 域名服务 -->
+    <rect x="1300" y="640" width="180" height="80" rx="8" fill="#fd79a8" stroke="#e84393" stroke-width="2" opacity="0.3"/>
+    <text x="1390" y="665" text-anchor="middle" class="component-title">域名服务</text>
+    <text x="1390" y="680" text-anchor="middle" class="component-text">DNS解析</text>
+    <text x="1390" y="695" text-anchor="middle" class="component-text">SSL证书</text>
+    <text x="1390" y="710" text-anchor="middle" class="port-text">DNS:53</text>
+  </g>
+  
+  <!-- 部署流程 -->
+  <g id="deployment-process">
+    <rect x="50" y="820" width="1500" height="150" rx="15" fill="#f1f2f6" stroke="#ddd" stroke-width="2"/>
+    <text x="800" y="850" text-anchor="middle" class="env-title">部署流程与CI/CD</text>
+    
+    <!-- 开发阶段 -->
+    <rect x="100" y="870" width="120" height="60" rx="5" fill="#3498db" stroke="#2980b9" stroke-width="2" opacity="0.3"/>
+    <text x="160" y="890" text-anchor="middle" class="component-title">开发</text>
+    <text x="160" y="905" text-anchor="middle" class="component-text">本地开发</text>
+    <text x="160" y="920" text-anchor="middle" class="component-text">功能测试</text>
+    
+    <!-- 代码提交 -->
+    <rect x="250" y="870" width="120" height="60" rx="5" fill="#e74c3c" stroke="#c0392b" stroke-width="2" opacity="0.3"/>
+    <text x="310" y="890" text-anchor="middle" class="component-title">提交</text>
+    <text x="310" y="905" text-anchor="middle" class="component-text">Git Push</text>
+    <text x="310" y="920" text-anchor="middle" class="component-text">代码审查</text>
+    
+    <!-- 构建测试 -->
+    <rect x="400" y="870" width="120" height="60" rx="5" fill="#f39c12" stroke="#e67e22" stroke-width="2" opacity="0.3"/>
+    <text x="460" y="890" text-anchor="middle" class="component-title">构建</text>
+    <text x="460" y="905" text-anchor="middle" class="component-text">自动构建</text>
+    <text x="460" y="920" text-anchor="middle" class="component-text">单元测试</text>
+    
+    <!-- 集成测试 -->
+    <rect x="550" y="870" width="120" height="60" rx="5" fill="#2ecc71" stroke="#27ae60" stroke-width="2" opacity="0.3"/>
+    <text x="610" y="890" text-anchor="middle" class="component-title">测试</text>
+    <text x="610" y="905" text-anchor="middle" class="component-text">集成测试</text>
+    <text x="610" y="920" text-anchor="middle" class="component-text">性能测试</text>
+    
+    <!-- 预发布 -->
+    <rect x="700" y="870" width="120" height="60" rx="5" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" opacity="0.3"/>
+    <text x="760" y="890" text-anchor="middle" class="component-title">预发布</text>
+    <text x="760" y="905" text-anchor="middle" class="component-text">Staging</text>
+    <text x="760" y="920" text-anchor="middle" class="component-text">UAT测试</text>
+    
+    <!-- 生产部署 -->
+    <rect x="850" y="870" width="120" height="60" rx="5" fill="#1abc9c" stroke="#16a085" stroke-width="2" opacity="0.3"/>
+    <text x="910" y="890" text-anchor="middle" class="component-title">部署</text>
+    <text x="910" y="905" text-anchor="middle" class="component-text">生产发布</text>
+    <text x="910" y="920" text-anchor="middle" class="component-text">健康检查</text>
+    
+    <!-- 监控运维 -->
+    <rect x="1000" y="870" width="120" height="60" rx="5" fill="#34495e" stroke="#2c3e50" stroke-width="2" opacity="0.3"/>
+    <text x="1060" y="890" text-anchor="middle" class="component-title">监控</text>
+    <text x="1060" y="905" text-anchor="middle" class="component-text">实时监控</text>
+    <text x="1060" y="920" text-anchor="middle" class="component-text">日志分析</text>
+    
+    <!-- 回滚机制 -->
+    <rect x="1150" y="870" width="120" height="60" rx="5" fill="#e67e22" stroke="#d35400" stroke-width="2" opacity="0.3"/>
+    <text x="1210" y="890" text-anchor="middle" class="component-title">回滚</text>
+    <text x="1210" y="905" text-anchor="middle" class="component-text">快速回滚</text>
+    <text x="1210" y="920" text-anchor="middle" class="component-text">版本管理</text>
+    
+    <!-- 流程箭头 -->
+    <line x1="220" y1="900" x2="250" y2="900" class="connection"/>
+    <line x1="370" y1="900" x2="400" y2="900" class="connection"/>
+    <line x1="520" y1="900" x2="550" y2="900" class="connection"/>
+    <line x1="670" y1="900" x2="700" y2="900" class="connection"/>
+    <line x1="820" y1="900" x2="850" y2="900" class="connection"/>
+    <line x1="970" y1="900" x2="1000" y2="900" class="connection"/>
+    
+    <!-- 回滚箭头 -->
+    <path d="M 1150 880 Q 1100 860 1050 880" stroke="#e67e22" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  </g>
+  
+  <!-- 技术栈说明 -->
+  <g id="tech-stack">
+    <rect x="50" y="1000" width="1500" height="80" rx="10" fill="none" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="800" y="1030" text-anchor="middle" class="env-title">技术栈与配置</text>
+    
+    <text x="100" y="1050" class="component-title">前端技术栈：</text>
+    <text x="100" y="1065" class="component-text">Vue.js 3 + Vite + Element Plus + Pinia + Vue Router</text>
+    
+    <text x="600" y="1050" class="component-title">后端技术栈：</text>
+    <text x="600" y="1065" class="component-text">Django + DRF + Gunicorn + PostgreSQL + Redis</text>
+    
+    <text x="1100" y="1050" class="component-title">部署工具：</text>
+    <text x="1100" y="1065" class="component-text">Docker + Nginx + Git + CI/CD Pipeline</text>
+  </g>
+</svg>

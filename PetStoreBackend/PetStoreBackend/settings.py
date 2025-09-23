@@ -139,6 +139,11 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3001",
     "http://localhost:3002",
     "http://127.0.0.1:3002",
+"http://172.22.0.2:3000",
+"http://8.133.192.180:3000",
+"http://172.22.0.2:3001",
+"http://8.133.192.180:3001",
+
 ]
 
 CORS_ALLOW_CREDENTIALS = True

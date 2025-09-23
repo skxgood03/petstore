@@ -237,7 +237,7 @@ class Banner(models.Model):
 
 
 class BrowseHistory(models.Model):
-    """商品浏览记录"""
+    """浏览记录"""
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='用户')
     product = models.ForeignKey(Product, on_delete=models.CASCADE, verbose_name='商品')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='浏览时间')
@@ -251,3 +251,41 @@ class BrowseHistory(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.product.name}"
+
+
+class VaccineCertificate(models.Model):
+    """疫苗证明"""
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='vaccine_certificates', verbose_name='商品')
+    vaccine_name = models.CharField(max_length=100, verbose_name='疫苗名称')
+    vaccination_date = models.DateField(verbose_name='接种日期')
+    expiry_date = models.DateField(verbose_name='有效期')
+    certificate_number = models.CharField(max_length=50, unique=True, verbose_name='证书编号')
+    issuing_authority = models.CharField(max_length=100, verbose_name='发证机构')
+    veterinarian = models.CharField(max_length=50, verbose_name='兽医师')
+    notes = models.TextField(null=True, blank=True, verbose_name='备注')
+    certificate_image = models.URLField(max_length=1000, null=True, blank=True, verbose_name='证书图片')
+    is_active = models.BooleanField(default=True, verbose_name='是否有效')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='创建时间')
+    updated_at = models.DateTimeField(auto_now=True, verbose_name='更新时间')
+
+    class Meta:
+        db_table = 'vaccine_certificate'
+        verbose_name = '疫苗证明'
+        verbose_name_plural = '疫苗证明'
+        ordering = ['-vaccination_date']
+
+    def __str__(self):
+        return f"{self.product.name} - {self.vaccine_name}"
+
+    @property
+    def is_expired(self):
+        """检查疫苗是否过期"""
+        from django.utils import timezone
+        return timezone.now().date() > self.expiry_date
+
+    @property
+    def days_until_expiry(self):
+        """距离过期还有多少天"""
+        from django.utils import timezone
+        delta = self.expiry_date - timezone.now().date()
+        return delta.days if delta.days > 0 else 0

@@ -58,6 +58,22 @@ const productApi = {
       method: 'post',
       data
     })
+  },
+
+  // 获取商品疫苗证明
+  getVaccines(productId) {
+    return request({
+      url: `/api/products/${productId}/vaccines/`,
+      method: 'get'
+    })
+  },
+
+  // 获取商品及疫苗证明信息
+  getProductWithVaccines(productId) {
+    return request({
+      url: `/api/products/${productId}/vaccines-info/`,
+      method: 'get'
+    })
   }
 }
 

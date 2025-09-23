@@ -17,14 +17,15 @@ import string
 
 from .models import (
     User, Category, Product, ProductImage, Address, Cart,
-    Order, OrderItem, Review, Banner, BrowseHistory
+    Order, OrderItem, Review, Banner, BrowseHistory, VaccineCertificate
 )
 from .serializers import (
     UserRegistrationSerializer, UserLoginSerializer, UserProfileSerializer,
     ChangePasswordSerializer, CategorySerializer, ProductListSerializer,
     ProductDetailSerializer, AddressSerializer, CartSerializer,
     OrderSerializer, CreateOrderSerializer, ReviewSerializer,
-    BannerSerializer, BrowseHistorySerializer
+    BannerSerializer, BrowseHistorySerializer, VaccineCertificateSerializer,
+    VaccineCertificateListSerializer, ProductWithVaccinesSerializer
 )
 
 
@@ -110,7 +111,8 @@ class CategoryListView(generics.ListAPIView):
     serializer_class = CategorySerializer
     
     def get_queryset(self):
-        return Category.objects.filter(is_active=True, parent=None)
+        # 返回所有激活的分类，而不仅仅是顶级分类
+        return Category.objects.filter(is_active=True).order_by('sort_order')
 
 
 class ProductListView(generics.ListAPIView):
@@ -410,6 +412,74 @@ def request_refund(request, order_id):
         
     except Order.DoesNotExist:
         return Response({'error': '订单不存在或无权限访问'}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+# 疫苗证明相关视图
+class VaccineCertificateListView(generics.ListAPIView):
+    """获取商品的疫苗证明列表"""
+    permission_classes = [AllowAny]
+    serializer_class = VaccineCertificateListSerializer
+    
+    def get_queryset(self):
+        product_id = self.kwargs.get('product_id')
+        return VaccineCertificate.objects.filter(
+            product_id=product_id,
+            is_active=True
+        ).order_by('-created_at')
+
+
+class VaccineCertificateCreateView(generics.CreateAPIView):
+    """创建疫苗证明"""
+    permission_classes = [IsAuthenticated]
+    serializer_class = VaccineCertificateSerializer
+    
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+
+class VaccineCertificateDetailView(generics.RetrieveUpdateDestroyAPIView):
+    """疫苗证明详情、更新、删除"""
+    permission_classes = [IsAuthenticated]
+    serializer_class = VaccineCertificateSerializer
+    
+    def get_queryset(self):
+        return VaccineCertificate.objects.all()
+    
+    def perform_update(self, serializer):
+        serializer.save(updated_by=self.request.user)
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def product_with_vaccines(request, product_id):
+    """获取商品及其疫苗证明信息"""
+    try:
+        product = Product.objects.get(id=product_id, is_active=True)
+        serializer = ProductWithVaccinesSerializer(product)
+        return Response(serializer.data)
+    except Product.DoesNotExist:
+        return Response({'error': '商品不存在'}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def toggle_vaccine_status(request, vaccine_id):
+    """切换疫苗证明的激活状态"""
+    try:
+        vaccine = VaccineCertificate.objects.get(id=vaccine_id)
+        vaccine.is_active = not vaccine.is_active
+        vaccine.save()
+        
+        return Response({
+            'message': '状态更新成功',
+            'is_active': vaccine.is_active
+        })
+    except VaccineCertificate.DoesNotExist:
+        return Response({'error': '疫苗证明不存在'}, status=status.HTTP_404_NOT_FOUND)
     except Exception as e:
         return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
