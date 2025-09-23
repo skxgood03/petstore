@@ -68,6 +68,11 @@
             <el-icon><Picture /></el-icon>
             <template #title>轮播图管理</template>
           </el-menu-item>
+
+          <el-menu-item index="/admin/vaccine-certificates">
+            <el-icon><Document /></el-icon>
+            <template #title>疫苗证明管理</template>
+          </el-menu-item>
         </el-menu>
       </el-aside>
 
@@ -93,7 +98,8 @@ import {
   DataAnalysis,
   Goods,
   ShoppingBag,
-  Picture
+  Picture,
+  Document
 } from '@element-plus/icons-vue'
 
 const route = useRoute()

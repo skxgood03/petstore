@@ -1,0 +1,190 @@
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #2c3e50; }
+      .module-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #34495e; }
+      .sub-module { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 12px; fill: #7f8c8d; }
+      .frontend-module { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .backend-module { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .database-module { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .api-module { fill: #2ecc71; stroke: #27ae60; stroke-width: 2; }
+      .connection { stroke: #95a5a6; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .bidirectional { stroke: #9b59b6; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="600" y="30" text-anchor="middle" class="title">宠物商店系统模块关系图</text>
+  
+  <!-- 前端模块 -->
+  <g id="frontend">
+    <rect x="50" y="80" width="300" height="280" rx="10" class="frontend-module" opacity="0.1"/>
+    <text x="200" y="105" text-anchor="middle" class="module-title">前端模块 (Vue.js)</text>
+    
+    <!-- 用户界面模块 -->
+    <rect x="70" y="120" width="120" height="80" rx="5" class="frontend-module" opacity="0.3"/>
+    <text x="130" y="140" text-anchor="middle" class="sub-module">用户界面</text>
+    <text x="130" y="155" text-anchor="middle" class="sub-module">• 商品展示</text>
+    <text x="130" y="170" text-anchor="middle" class="sub-module">• 购物车</text>
+    <text x="130" y="185" text-anchor="middle" class="sub-module">• 订单管理</text>
+    
+    <!-- 管理界面模块 -->
+    <rect x="210" y="120" width="120" height="80" rx="5" class="frontend-module" opacity="0.3"/>
+    <text x="270" y="140" text-anchor="middle" class="sub-module">管理界面</text>
+    <text x="270" y="155" text-anchor="middle" class="sub-module">• 商品管理</text>
+    <text x="270" y="170" text-anchor="middle" class="sub-module">• 订单管理</text>
+    <text x="270" y="185" text-anchor="middle" class="sub-module">• 用户管理</text>
+    
+    <!-- 路由管理 -->
+    <rect x="70" y="220" width="120" height="60" rx="5" class="frontend-module" opacity="0.3"/>
+    <text x="130" y="240" text-anchor="middle" class="sub-module">路由管理</text>
+    <text x="130" y="255" text-anchor="middle" class="sub-module">• Vue Router</text>
+    <text x="130" y="270" text-anchor="middle" class="sub-module">• 权限控制</text>
+    
+    <!-- 状态管理 -->
+    <rect x="210" y="220" width="120" height="60" rx="5" class="frontend-module" opacity="0.3"/>
+    <text x="270" y="240" text-anchor="middle" class="sub-module">状态管理</text>
+    <text x="270" y="255" text-anchor="middle" class="sub-module">• Pinia Store</text>
+    <text x="270" y="270" text-anchor="middle" class="sub-module">• 用户状态</text>
+    
+    <!-- API调用层 -->
+    <rect x="70" y="300" width="260" height="40" rx="5" class="frontend-module" opacity="0.3"/>
+    <text x="200" y="320" text-anchor="middle" class="sub-module">API调用层 (Axios)</text>
+    <text x="200" y="335" text-anchor="middle" class="sub-module">• HTTP请求封装 • 拦截器 • 错误处理</text>
+  </g>
+  
+  <!-- API接口层 -->
+  <g id="api-layer">
+    <rect x="450" y="200" width="300" height="120" rx="10" class="api-module" opacity="0.1"/>
+    <text x="600" y="225" text-anchor="middle" class="module-title">API接口层</text>
+    
+    <rect x="470" y="240" width="80" height="60" rx="5" class="api-module" opacity="0.3"/>
+    <text x="510" y="260" text-anchor="middle" class="sub-module">用户API</text>
+    <text x="510" y="275" text-anchor="middle" class="sub-module">• 认证</text>
+    <text x="510" y="290" text-anchor="middle" class="sub-module">• 个人信息</text>
+    
+    <rect x="560" y="240" width="80" height="60" rx="5" class="api-module" opacity="0.3"/>
+    <text x="600" y="260" text-anchor="middle" class="sub-module">商品API</text>
+    <text x="600" y="275" text-anchor="middle" class="sub-module">• CRUD</text>
+    <text x="600" y="290" text-anchor="middle" class="sub-module">• 分类</text>
+    
+    <rect x="650" y="240" width="80" height="60" rx="5" class="api-module" opacity="0.3"/>
+    <text x="690" y="260" text-anchor="middle" class="sub-module">订单API</text>
+    <text x="690" y="275" text-anchor="middle" class="sub-module">• 创建</text>
+    <text x="690" y="290" text-anchor="middle" class="sub-module">• 状态管理</text>
+  </g>
+  
+  <!-- 后端模块 -->
+  <g id="backend">
+    <rect x="850" y="80" width="300" height="280" rx="10" class="backend-module" opacity="0.1"/>
+    <text x="1000" y="105" text-anchor="middle" class="module-title">后端模块 (Django)</text>
+    
+    <!-- 视图层 -->
+    <rect x="870" y="120" width="120" height="80" rx="5" class="backend-module" opacity="0.3"/>
+    <text x="930" y="140" text-anchor="middle" class="sub-module">视图层</text>
+    <text x="930" y="155" text-anchor="middle" class="sub-module">• APIView</text>
+    <text x="930" y="170" text-anchor="middle" class="sub-module">• ViewSet</text>
+    <text x="930" y="185" text-anchor="middle" class="sub-module">• 权限控制</text>
+    
+    <!-- 序列化器 -->
+    <rect x="1010" y="120" width="120" height="80" rx="5" class="backend-module" opacity="0.3"/>
+    <text x="1070" y="140" text-anchor="middle" class="sub-module">序列化器</text>
+    <text x="1070" y="155" text-anchor="middle" class="sub-module">• 数据验证</text>
+    <text x="1070" y="170" text-anchor="middle" class="sub-module">• 格式转换</text>
+    <text x="1070" y="185" text-anchor="middle" class="sub-module">• 关联处理</text>
+    
+    <!-- 模型层 -->
+    <rect x="870" y="220" width="120" height="80" rx="5" class="backend-module" opacity="0.3"/>
+    <text x="930" y="240" text-anchor="middle" class="sub-module">模型层</text>
+    <text x="930" y="255" text-anchor="middle" class="sub-module">• User</text>
+    <text x="930" y="270" text-anchor="middle" class="sub-module">• Product</text>
+    <text x="930" y="285" text-anchor="middle" class="sub-module">• Order</text>
+    
+    <!-- URL路由 -->
+    <rect x="1010" y="220" width="120" height="80" rx="5" class="backend-module" opacity="0.3"/>
+    <text x="1070" y="240" text-anchor="middle" class="sub-module">URL路由</text>
+    <text x="1070" y="255" text-anchor="middle" class="sub-module">• 路径映射</text>
+    <text x="1070" y="270" text-anchor="middle" class="sub-module">• 参数处理</text>
+    <text x="1070" y="285" text-anchor="middle" class="sub-module">• 中间件</text>
+    
+    <!-- 业务逻辑 -->
+    <rect x="870" y="320" width="260" height="40" rx="5" class="backend-module" opacity="0.3"/>
+    <text x="1000" y="340" text-anchor="middle" class="sub-module">业务逻辑层</text>
+    <text x="1000" y="355" text-anchor="middle" class="sub-module">• 认证授权 • 数据处理 • 业务规则</text>
+  </g>
+  
+  <!-- 数据库模块 -->
+  <g id="database">
+    <rect x="450" y="450" width="300" height="200" rx="10" class="database-module" opacity="0.1"/>
+    <text x="600" y="475" text-anchor="middle" class="module-title">数据库模块 (SQLite/PostgreSQL)</text>
+    
+    <!-- 核心表 -->
+    <rect x="470" y="490" width="80" height="80" rx="5" class="database-module" opacity="0.3"/>
+    <text x="510" y="510" text-anchor="middle" class="sub-module">用户表</text>
+    <text x="510" y="525" text-anchor="middle" class="sub-module">• User</text>
+    <text x="510" y="540" text-anchor="middle" class="sub-module">• Address</text>
+    <text x="510" y="555" text-anchor="middle" class="sub-module">• Profile</text>
+    
+    <rect x="560" y="490" width="80" height="80" rx="5" class="database-module" opacity="0.3"/>
+    <text x="600" y="510" text-anchor="middle" class="sub-module">商品表</text>
+    <text x="600" y="525" text-anchor="middle" class="sub-module">• Product</text>
+    <text x="600" y="540" text-anchor="middle" class="sub-module">• Category</text>
+    <text x="600" y="555" text-anchor="middle" class="sub-module">• ProductImage</text>
+    
+    <rect x="650" y="490" width="80" height="80" rx="5" class="database-module" opacity="0.3"/>
+    <text x="690" y="510" text-anchor="middle" class="sub-module">订单表</text>
+    <text x="690" y="525" text-anchor="middle" class="sub-module">• Order</text>
+    <text x="690" y="540" text-anchor="middle" class="sub-module">• OrderItem</text>
+    <text x="690" y="555" text-anchor="middle" class="sub-module">• Cart</text>
+    
+    <!-- 扩展表 -->
+    <rect x="470" y="580" width="120" height="50" rx="5" class="database-module" opacity="0.3"/>
+    <text x="530" y="600" text-anchor="middle" class="sub-module">扩展表</text>
+    <text x="530" y="615" text-anchor="middle" class="sub-module">• Review • Banner</text>
+    
+    <rect x="610" y="580" width="120" height="50" rx="5" class="database-module" opacity="0.3"/>
+    <text x="670" y="600" text-anchor="middle" class="sub-module">疫苗证明</text>
+    <text x="670" y="615" text-anchor="middle" class="sub-module">• VaccineCertificate</text>
+  </g>
+  
+  <!-- 连接线 -->
+  <!-- 前端到API -->
+  <line x1="350" y1="220" x2="450" y2="260" class="connection"/>
+  <text x="400" y="235" class="sub-module">HTTP请求</text>
+  
+  <!-- API到后端 -->
+  <line x1="750" y1="260" x2="850" y2="220" class="connection"/>
+  <text x="800" y="235" class="sub-module">Django REST</text>
+  
+  <!-- 后端到数据库 -->
+  <line x1="1000" y1="360" x2="600" y2="450" class="connection"/>
+  <text x="800" y="410" class="sub-module">ORM查询</text>
+  
+  <!-- 双向连接 -->
+  <line x1="600" y1="320" x2="600" y2="450" class="bidirectional"/>
+  <text x="620" y="385" class="sub-module">数据交互</text>
+  
+  <!-- 图例 -->
+  <g id="legend">
+    <rect x="50" y="700" width="300" height="80" rx="5" fill="none" stroke="#bdc3c7" stroke-width="1"/>
+    <text x="200" y="720" text-anchor="middle" class="module-title">图例</text>
+    
+    <rect x="70" y="730" width="15" height="15" class="frontend-module" opacity="0.3"/>
+    <text x="95" y="742" class="sub-module">前端模块</text>
+    
+    <rect x="70" y="750" width="15" height="15" class="api-module" opacity="0.3"/>
+    <text x="95" y="762" class="sub-module">API接口</text>
+    
+    <rect x="170" y="730" width="15" height="15" class="backend-module" opacity="0.3"/>
+    <text x="195" y="742" class="sub-module">后端模块</text>
+    
+    <rect x="170" y="750" width="15" height="15" class="database-module" opacity="0.3"/>
+    <text x="195" y="762" class="sub-module">数据库</text>
+    
+    <line x1="270" y1="737" x2="320" y2="737" class="connection"/>
+    <text x="295" y="752" class="sub-module">数据流</text>
+  </g>
+</svg>

@@ -1,0 +1,317 @@
+<svg width="1600" height="1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .entity-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #2c3e50; }
+      .attribute { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .pk { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 11px; fill: #e74c3c; font-weight: bold; }
+      .fk { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 11px; fill: #3498db; font-weight: bold; }
+      .entity { fill: #ecf0f1; stroke: #34495e; stroke-width: 2; }
+      .relationship { stroke: #7f8c8d; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .one-to-many { stroke: #e74c3c; stroke-width: 2; fill: none; }
+      .many-to-many { stroke: #f39c12; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7f8c8d" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="800" y="40" text-anchor="middle" class="title">宠物商店系统数据库ER图</text>
+  
+  <!-- User 实体 -->
+  <g id="user-entity">
+    <rect x="50" y="80" width="200" height="200" rx="10" class="entity"/>
+    <text x="150" y="105" text-anchor="middle" class="entity-title">User (用户)</text>
+    <line x1="60" y1="115" x2="240" y2="115" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="70" y="135" class="pk">id (PK)</text>
+    <text x="70" y="150" class="attribute">username</text>
+    <text x="70" y="165" class="attribute">email</text>
+    <text x="70" y="180" class="attribute">password</text>
+    <text x="70" y="195" class="attribute">first_name</text>
+    <text x="70" y="210" class="attribute">last_name</text>
+    <text x="70" y="225" class="attribute">phone</text>
+    <text x="70" y="240" class="attribute">is_staff</text>
+    <text x="70" y="255" class="attribute">date_joined</text>
+    <text x="70" y="270" class="attribute">last_login</text>
+  </g>
+  
+  <!-- Category 实体 -->
+  <g id="category-entity">
+    <rect x="350" y="80" width="180" height="120" rx="10" class="entity"/>
+    <text x="440" y="105" text-anchor="middle" class="entity-title">Category (分类)</text>
+    <line x1="360" y1="115" x2="520" y2="115" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="370" y="135" class="pk">id (PK)</text>
+    <text x="370" y="150" class="attribute">name</text>
+    <text x="370" y="165" class="attribute">description</text>
+    <text x="370" y="180" class="attribute">created_at</text>
+    <text x="370" y="195" class="attribute">updated_at</text>
+  </g>
+  
+  <!-- Product 实体 -->
+  <g id="product-entity">
+    <rect x="600" y="80" width="200" height="220" rx="10" class="entity"/>
+    <text x="700" y="105" text-anchor="middle" class="entity-title">Product (商品)</text>
+    <line x1="610" y1="115" x2="790" y2="115" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="620" y="135" class="pk">id (PK)</text>
+    <text x="620" y="150" class="fk">category_id (FK)</text>
+    <text x="620" y="165" class="attribute">name</text>
+    <text x="620" y="180" class="attribute">description</text>
+    <text x="620" y="195" class="attribute">price</text>
+    <text x="620" y="210" class="attribute">stock_quantity</text>
+    <text x="620" y="225" class="attribute">image</text>
+    <text x="620" y="240" class="attribute">is_active</text>
+    <text x="620" y="255" class="attribute">created_at</text>
+    <text x="620" y="270" class="attribute">updated_at</text>
+    <text x="620" y="285" class="attribute">weight</text>
+  </g>
+  
+  <!-- ProductImage 实体 -->
+  <g id="product-image-entity">
+    <rect x="900" y="80" width="180" height="120" rx="10" class="entity"/>
+    <text x="990" y="105" text-anchor="middle" class="entity-title">ProductImage</text>
+    <line x1="910" y1="115" x2="1070" y2="115" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="920" y="135" class="pk">id (PK)</text>
+    <text x="920" y="150" class="fk">product_id (FK)</text>
+    <text x="920" y="165" class="attribute">image</text>
+    <text x="920" y="180" class="attribute">alt_text</text>
+    <text x="920" y="195" class="attribute">created_at</text>
+  </g>
+  
+  <!-- Address 实体 -->
+  <g id="address-entity">
+    <rect x="50" y="350" width="200" height="180" rx="10" class="entity"/>
+    <text x="150" y="375" text-anchor="middle" class="entity-title">Address (地址)</text>
+    <line x1="60" y1="385" x2="240" y2="385" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="70" y="405" class="pk">id (PK)</text>
+    <text x="70" y="420" class="fk">user_id (FK)</text>
+    <text x="70" y="435" class="attribute">recipient_name</text>
+    <text x="70" y="450" class="attribute">phone</text>
+    <text x="70" y="465" class="attribute">province</text>
+    <text x="70" y="480" class="attribute">city</text>
+    <text x="70" y="495" class="attribute">district</text>
+    <text x="70" y="510" class="attribute">detail_address</text>
+    <text x="70" y="525" class="attribute">is_default</text>
+  </g>
+  
+  <!-- Cart 实体 -->
+  <g id="cart-entity">
+    <rect x="350" y="350" width="180" height="140" rx="10" class="entity"/>
+    <text x="440" y="375" text-anchor="middle" class="entity-title">Cart (购物车)</text>
+    <line x1="360" y1="385" x2="520" y2="385" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="370" y="405" class="pk">id (PK)</text>
+    <text x="370" y="420" class="fk">user_id (FK)</text>
+    <text x="370" y="435" class="fk">product_id (FK)</text>
+    <text x="370" y="450" class="attribute">quantity</text>
+    <text x="370" y="465" class="attribute">created_at</text>
+    <text x="370" y="480" class="attribute">updated_at</text>
+  </g>
+  
+  <!-- Order 实体 -->
+  <g id="order-entity">
+    <rect x="600" y="350" width="200" height="200" rx="10" class="entity"/>
+    <text x="700" y="375" text-anchor="middle" class="entity-title">Order (订单)</text>
+    <line x1="610" y1="385" x2="790" y2="385" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="620" y="405" class="pk">id (PK)</text>
+    <text x="620" y="420" class="fk">user_id (FK)</text>
+    <text x="620" y="435" class="fk">address_id (FK)</text>
+    <text x="620" y="450" class="attribute">order_number</text>
+    <text x="620" y="465" class="attribute">total_amount</text>
+    <text x="620" y="480" class="attribute">status</text>
+    <text x="620" y="495" class="attribute">payment_method</text>
+    <text x="620" y="510" class="attribute">payment_status</text>
+    <text x="620" y="525" class="attribute">created_at</text>
+    <text x="620" y="540" class="attribute">updated_at</text>
+  </g>
+  
+  <!-- OrderItem 实体 -->
+  <g id="order-item-entity">
+    <rect x="900" y="350" width="180" height="140" rx="10" class="entity"/>
+    <text x="990" y="375" text-anchor="middle" class="entity-title">OrderItem</text>
+    <line x1="910" y1="385" x2="1070" y2="385" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="920" y="405" class="pk">id (PK)</text>
+    <text x="920" y="420" class="fk">order_id (FK)</text>
+    <text x="920" y="435" class="fk">product_id (FK)</text>
+    <text x="920" y="450" class="attribute">quantity</text>
+    <text x="920" y="465" class="attribute">price</text>
+    <text x="920" y="480" class="attribute">subtotal</text>
+  </g>
+  
+  <!-- Review 实体 -->
+  <g id="review-entity">
+    <rect x="1200" y="350" width="180" height="160" rx="10" class="entity"/>
+    <text x="1290" y="375" text-anchor="middle" class="entity-title">Review (评价)</text>
+    <line x1="1210" y1="385" x2="1370" y2="385" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="1220" y="405" class="pk">id (PK)</text>
+    <text x="1220" y="420" class="fk">user_id (FK)</text>
+    <text x="1220" y="435" class="fk">product_id (FK)</text>
+    <text x="1220" y="450" class="attribute">rating</text>
+    <text x="1220" y="465" class="attribute">comment</text>
+    <text x="1220" y="480" class="attribute">image</text>
+    <text x="1220" y="495" class="attribute">created_at</text>
+  </g>
+  
+  <!-- Banner 实体 -->
+  <g id="banner-entity">
+    <rect x="50" y="600" width="200" height="140" rx="10" class="entity"/>
+    <text x="150" y="625" text-anchor="middle" class="entity-title">Banner (横幅)</text>
+    <line x1="60" y1="635" x2="240" y2="635" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="70" y="655" class="pk">id (PK)</text>
+    <text x="70" y="670" class="attribute">title</text>
+    <text x="70" y="685" class="attribute">image</text>
+    <text x="70" y="700" class="attribute">link</text>
+    <text x="70" y="715" class="attribute">is_active</text>
+    <text x="70" y="730" class="attribute">created_at</text>
+  </g>
+  
+  <!-- BrowseHistory 实体 -->
+  <g id="browse-history-entity">
+    <rect x="350" y="600" width="200" height="120" rx="10" class="entity"/>
+    <text x="450" y="625" text-anchor="middle" class="entity-title">BrowseHistory</text>
+    <line x1="360" y1="635" x2="540" y2="635" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="370" y="655" class="pk">id (PK)</text>
+    <text x="370" y="670" class="fk">user_id (FK)</text>
+    <text x="370" y="685" class="fk">product_id (FK)</text>
+    <text x="370" y="700" class="attribute">viewed_at</text>
+  </g>
+  
+  <!-- VaccineCertificate 实体 -->
+  <g id="vaccine-certificate-entity">
+    <rect x="650" y="600" width="220" height="200" rx="10" class="entity"/>
+    <text x="760" y="625" text-anchor="middle" class="entity-title">VaccineCertificate</text>
+    <line x1="660" y1="635" x2="860" y2="635" stroke="#34495e" stroke-width="1"/>
+    
+    <text x="670" y="655" class="pk">id (PK)</text>
+    <text x="670" y="670" class="fk">product_id (FK)</text>
+    <text x="670" y="685" class="attribute">vaccine_name</text>
+    <text x="670" y="700" class="attribute">vaccination_date</text>
+    <text x="670" y="715" class="attribute">expiry_date</text>
+    <text x="670" y="730" class="attribute">batch_number</text>
+    <text x="670" y="745" class="attribute">veterinarian</text>
+    <text x="670" y="760" class="attribute">clinic_name</text>
+    <text x="670" y="775" class="attribute">issuing_authority</text>
+    <text x="670" y="790" class="attribute">certificate_image</text>
+  </g>
+  
+  <!-- 关系线 -->
+  <!-- User -> Address (1:N) -->
+  <line x1="150" y1="280" x2="150" y2="350" class="one-to-many"/>
+  <text x="160" y="315" class="attribute">1:N</text>
+  
+  <!-- User -> Cart (1:N) -->
+  <line x1="250" y1="180" x2="350" y2="420" class="one-to-many"/>
+  <text x="300" y="300" class="attribute">1:N</text>
+  
+  <!-- User -> Order (1:N) -->
+  <line x1="250" y1="200" x2="600" y2="450" class="one-to-many"/>
+  <text x="425" y="325" class="attribute">1:N</text>
+  
+  <!-- User -> Review (1:N) -->
+  <line x1="250" y1="150" x2="1200" y2="420" class="one-to-many"/>
+  <text x="725" y="285" class="attribute">1:N</text>
+  
+  <!-- User -> BrowseHistory (1:N) -->
+  <line x1="200" y1="280" x2="400" y2="600" class="one-to-many"/>
+  <text x="300" y="440" class="attribute">1:N</text>
+  
+  <!-- Category -> Product (1:N) -->
+  <line x1="530" y1="140" x2="600" y2="140" class="one-to-many"/>
+  <text x="565" y="135" class="attribute">1:N</text>
+  
+  <!-- Product -> ProductImage (1:N) -->
+  <line x1="800" y1="140" x2="900" y2="140" class="one-to-many"/>
+  <text x="850" y="135" class="attribute">1:N</text>
+  
+  <!-- Product -> Cart (1:N) -->
+  <line x1="600" y1="200" x2="530" y2="420" class="one-to-many"/>
+  <text x="565" y="310" class="attribute">1:N</text>
+  
+  <!-- Product -> OrderItem (1:N) -->
+  <line x1="800" y1="200" x2="920" y2="350" class="one-to-many"/>
+  <text x="860" y="275" class="attribute">1:N</text>
+  
+  <!-- Product -> Review (1:N) -->
+  <line x1="800" y1="180" x2="1200" y2="450" class="one-to-many"/>
+  <text x="1000" y="315" class="attribute">1:N</text>
+  
+  <!-- Product -> BrowseHistory (1:N) -->
+  <line x1="650" y1="300" x2="500" y2="600" class="one-to-many"/>
+  <text x="575" y="450" class="attribute">1:N</text>
+  
+  <!-- Product -> VaccineCertificate (1:N) -->
+  <line x1="700" y1="300" x2="760" y2="600" class="one-to-many"/>
+  <text x="730" y="450" class="attribute">1:N</text>
+  
+  <!-- Address -> Order (1:N) -->
+  <line x1="250" y1="440" x2="600" y2="440" class="one-to-many"/>
+  <text x="425" y="435" class="attribute">1:N</text>
+  
+  <!-- Order -> OrderItem (1:N) -->
+  <line x1="800" y1="420" x2="900" y2="420" class="one-to-many"/>
+  <text x="850" y="415" class="attribute">1:N</text>
+  
+  <!-- 图例说明 -->
+  <g id="legend">
+    <rect x="1200" y="80" width="350" height="220" rx="10" fill="none" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="1375" y="105" text-anchor="middle" class="entity-title">图例说明</text>
+    
+    <rect x="1220" y="120" width="80" height="40" rx="5" class="entity"/>
+    <text x="1260" y="135" text-anchor="middle" class="entity-title">实体</text>
+    <text x="1260" y="150" text-anchor="middle" class="attribute">属性</text>
+    <text x="1320" y="140" class="attribute">实体表</text>
+    
+    <text x="1220" y="175" class="pk">id (PK)</text>
+    <text x="1280" y="175" class="attribute">主键</text>
+    
+    <text x="1220" y="195" class="fk">xxx_id (FK)</text>
+    <text x="1300" y="195" class="attribute">外键</text>
+    
+    <text x="1220" y="215" class="attribute">attribute</text>
+    <text x="1290" y="215" class="attribute">普通属性</text>
+    
+    <line x1="1220" y1="240" x2="1280" y2="240" class="one-to-many"/>
+    <text x="1300" y="245" class="attribute">一对多关系</text>
+    
+    <line x1="1220" y1="260" x2="1280" y2="260" class="many-to-many"/>
+    <text x="1300" y="265" class="attribute">多对多关系</text>
+    
+    <text x="1220" y="285" class="attribute">关系说明：</text>
+    <text x="1220" y="300" class="attribute">• 用户可以有多个地址、订单、评价</text>
+  </g>
+  
+  <!-- 数据库统计信息 -->
+  <g id="statistics">
+    <rect x="1000" y="900" width="550" height="120" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+    <text x="1275" y="925" text-anchor="middle" class="entity-title">数据库统计信息</text>
+    
+    <text x="1020" y="950" class="attribute">• 总实体数：11个核心实体</text>
+    <text x="1020" y="970" class="attribute">• 主要关系：用户中心、商品管理、订单处理、评价系统</text>
+    <text x="1020" y="990" class="attribute">• 特色功能：疫苗证明管理、浏览历史跟踪、多图片支持</text>
+    <text x="1020" y="1010" class="attribute">• 数据完整性：外键约束、级联删除、索引优化</text>
+  </g>
+  
+  <!-- 业务规则说明 -->
+  <g id="business-rules">
+    <rect x="50" y="900" width="900" height="180" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+    <text x="500" y="925" text-anchor="middle" class="entity-title">业务规则说明</text>
+    
+    <text x="70" y="950" class="entity-title">用户管理：</text>
+    <text x="70" y="970" class="attribute">• 每个用户可以有多个收货地址，其中一个为默认地址</text>
+    <text x="70" y="990" class="attribute">• 用户可以浏览商品、添加购物车、创建订单、发表评价</text>
+    
+    <text x="70" y="1020" class="entity-title">商品管理：</text>
+    <text x="70" y="1040" class="attribute">• 商品属于特定分类，支持多张图片展示</text>
+    <text x="70" y="1060" class="attribute">• 宠物商品可关联疫苗证明，包含详细的疫苗信息</text>
+  </g>
+</svg>

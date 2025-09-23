@@ -51,6 +51,13 @@ urlpatterns = [
     path('browse-history/', views.BrowseHistoryListView.as_view(), name='browse-history-list'),
     path('browse-history/clear/', views.clear_browse_history, name='browse-history-clear'),
     
-    # 管理员API
+    # 疫苗证明相关
+    path('products/<int:product_id>/vaccines/', views.VaccineCertificateListView.as_view(), name='vaccine-list'),
+    path('products/<int:product_id>/vaccines-info/', views.product_with_vaccines, name='product-vaccines-info'),
+    path('vaccines/create/', views.VaccineCertificateCreateView.as_view(), name='vaccine-create'),
+    path('vaccines/<int:pk>/', views.VaccineCertificateDetailView.as_view(), name='vaccine-detail'),
+    path('vaccines/<int:vaccine_id>/toggle-status/', views.toggle_vaccine_status, name='vaccine-toggle-status'),
+    
+    # 后台管理
     path('admin/', include('petstore.admin_urls')),
 ]

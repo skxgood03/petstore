@@ -187,6 +187,12 @@ const routes = [
         name: 'AdminBanners',
         component: () => import('@/views/admin/BannerManagement.vue'),
         meta: { title: '管理后台 - 轮播图管理' }
+      },
+      {
+        path: 'vaccine-certificates',
+        name: 'AdminVaccineCertificates',
+        component: () => import('@/views/admin/VaccineCertificateManagement.vue'),
+        meta: { title: '管理后台 - 疫苗证明管理' }
       }
     ]
   },

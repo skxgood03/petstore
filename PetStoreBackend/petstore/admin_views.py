@@ -798,3 +798,188 @@ def admin_order_detail(request, order_id):
         return Response({'error': '订单不存在'}, status=status.HTTP_404_NOT_FOUND)
     except Exception as e:
         return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+# 疫苗证明管理相关视图
+from .models import VaccineCertificate
+from .serializers import VaccineCertificateSerializer
+
+
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+@user_passes_test(is_admin)
+def admin_vaccine_certificates(request):
+    """获取疫苗证明列表或创建新的疫苗证明"""
+    if request.method == 'GET':
+        try:
+            # 获取查询参数
+            product_id = request.GET.get('product_id')
+            vaccine_name = request.GET.get('vaccine_name')
+            is_active = request.GET.get('is_active')
+            page = int(request.GET.get('page', 1))
+            page_size = int(request.GET.get('page_size', 10))
+            
+            # 构建查询条件
+            queryset = VaccineCertificate.objects.all()
+            
+            if product_id:
+                queryset = queryset.filter(product_id=product_id)
+            if vaccine_name:
+                queryset = queryset.filter(vaccine_name__icontains=vaccine_name)
+            if is_active is not None:
+                queryset = queryset.filter(is_active=is_active.lower() == 'true')
+            
+            # 排序
+            queryset = queryset.order_by('-created_at')
+            
+            # 分页
+            total = queryset.count()
+            start = (page - 1) * page_size
+            end = start + page_size
+            certificates = queryset[start:end]
+            
+            serializer = VaccineCertificateSerializer(certificates, many=True)
+            
+            return Response({
+                'success': True,
+                'data': {
+                    'certificates': serializer.data,
+                    'total': total,
+                    'page': page,
+                    'page_size': page_size,
+                    'total_pages': (total + page_size - 1) // page_size
+                }
+            })
+        except Exception as e:
+            return Response({
+                'success': False,
+                'message': str(e)
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    
+    elif request.method == 'POST':
+        try:
+            serializer = VaccineCertificateSerializer(data=request.data)
+            if serializer.is_valid():
+                serializer.save()
+                return Response({
+                    'success': True,
+                    'message': '疫苗证明创建成功',
+                    'data': serializer.data
+                }, status=status.HTTP_201_CREATED)
+            else:
+                return Response({
+                    'success': False,
+                    'message': '数据验证失败',
+                    'errors': serializer.errors
+                }, status=status.HTTP_400_BAD_REQUEST)
+        except Exception as e:
+            return Response({
+                'success': False,
+                'message': str(e)
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(['GET', 'PUT', 'DELETE'])
+@permission_classes([IsAuthenticated])
+@user_passes_test(is_admin)
+def admin_vaccine_certificate_detail(request, certificate_id):
+    """获取、更新或删除疫苗证明详情"""
+    try:
+        certificate = VaccineCertificate.objects.get(id=certificate_id)
+    except VaccineCertificate.DoesNotExist:
+        return Response({
+            'success': False,
+            'message': '疫苗证明不存在'
+        }, status=status.HTTP_404_NOT_FOUND)
+    
+    if request.method == 'GET':
+        serializer = VaccineCertificateSerializer(certificate)
+        return Response({
+            'success': True,
+            'data': serializer.data
+        })
+    
+    elif request.method == 'PUT':
+        try:
+            serializer = VaccineCertificateSerializer(certificate, data=request.data)
+            if serializer.is_valid():
+                serializer.save()
+                return Response({
+                    'success': True,
+                    'message': '疫苗证明更新成功',
+                    'data': serializer.data
+                })
+            else:
+                return Response({
+                    'success': False,
+                    'message': '数据验证失败',
+                    'errors': serializer.errors
+                }, status=status.HTTP_400_BAD_REQUEST)
+        except Exception as e:
+            return Response({
+                'success': False,
+                'message': str(e)
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    
+    elif request.method == 'DELETE':
+        try:
+            certificate.delete()
+            return Response({
+                'success': True,
+                'message': '疫苗证明删除成功'
+            })
+        except Exception as e:
+            return Response({
+                'success': False,
+                'message': str(e)
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(['PATCH'])
+@permission_classes([IsAuthenticated])
+@user_passes_test(is_admin)
+def admin_toggle_vaccine_certificate_status(request, certificate_id):
+    """切换疫苗证明状态"""
+    try:
+        certificate = VaccineCertificate.objects.get(id=certificate_id)
+        certificate.is_active = not certificate.is_active
+        certificate.save()
+        
+        return Response({
+            'success': True,
+            'message': f'疫苗证明已{"启用" if certificate.is_active else "禁用"}',
+            'data': {
+                'id': certificate.id,
+                'is_active': certificate.is_active
+            }
+        })
+    except VaccineCertificate.DoesNotExist:
+        return Response({
+            'success': False,
+            'message': '疫苗证明不存在'
+        }, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        return Response({
+            'success': False,
+            'message': str(e)
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@user_passes_test(is_admin)
+def admin_vaccine_certificates_by_product(request, product_id):
+    """获取指定商品的疫苗证明列表"""
+    try:
+        certificates = VaccineCertificate.objects.filter(product_id=product_id).order_by('-created_at')
+        serializer = VaccineCertificateSerializer(certificates, many=True)
+        
+        return Response({
+            'success': True,
+            'data': serializer.data
+        })
+    except Exception as e:
+        return Response({
+            'success': False,
+            'message': str(e)
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

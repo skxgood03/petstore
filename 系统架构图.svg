@@ -1,0 +1,239 @@
+<svg width="1400" height="900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .layer-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #34495e; }
+      .component-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #2c3e50; }
+      .component-text { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 11px; fill: #7f8c8d; }
+      .presentation-layer { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .api-layer { fill: #2ecc71; stroke: #27ae60; stroke-width: 2; }
+      .business-layer { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .data-layer { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .infrastructure-layer { fill: #9b59b6; stroke: #8e44ad; stroke-width: 2; }
+      .connection { stroke: #95a5a6; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .bidirectional { stroke: #34495e; stroke-width: 2; fill: none; stroke-dasharray: 5,5; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="700" y="40" text-anchor="middle" class="title">宠物商店系统架构图</text>
+  
+  <!-- 表现层 (Presentation Layer) -->
+  <g id="presentation-layer">
+    <rect x="100" y="80" width="1200" height="120" rx="10" class="presentation-layer" opacity="0.1"/>
+    <text x="700" y="105" text-anchor="middle" class="layer-title">表现层 (Presentation Layer)</text>
+    
+    <!-- Web前端 -->
+    <rect x="150" y="120" width="200" height="60" rx="5" class="presentation-layer" opacity="0.3"/>
+    <text x="250" y="140" text-anchor="middle" class="component-title">Web前端</text>
+    <text x="250" y="155" text-anchor="middle" class="component-text">Vue.js 3 + Element Plus</text>
+    <text x="250" y="170" text-anchor="middle" class="component-text">响应式设计 + SPA</text>
+    
+    <!-- 用户界面 -->
+    <rect x="380" y="120" width="200" height="60" rx="5" class="presentation-layer" opacity="0.3"/>
+    <text x="480" y="140" text-anchor="middle" class="component-title">用户界面</text>
+    <text x="480" y="155" text-anchor="middle" class="component-text">商品浏览 + 购物车</text>
+    <text x="480" y="170" text-anchor="middle" class="component-text">订单管理 + 用户中心</text>
+    
+    <!-- 管理界面 -->
+    <rect x="610" y="120" width="200" height="60" rx="5" class="presentation-layer" opacity="0.3"/>
+    <text x="710" y="140" text-anchor="middle" class="component-title">管理界面</text>
+    <text x="710" y="155" text-anchor="middle" class="component-text">商品管理 + 订单管理</text>
+    <text x="710" y="170" text-anchor="middle" class="component-text">用户管理 + 数据统计</text>
+    
+    <!-- 移动端适配 -->
+    <rect x="840" y="120" width="200" height="60" rx="5" class="presentation-layer" opacity="0.3"/>
+    <text x="940" y="140" text-anchor="middle" class="component-title">移动端适配</text>
+    <text x="940" y="155" text-anchor="middle" class="component-text">响应式布局</text>
+    <text x="940" y="170" text-anchor="middle" class="component-text">触摸优化</text>
+    
+    <!-- 状态管理 -->
+    <rect x="1070" y="120" width="180" height="60" rx="5" class="presentation-layer" opacity="0.3"/>
+    <text x="1160" y="140" text-anchor="middle" class="component-title">状态管理</text>
+    <text x="1160" y="155" text-anchor="middle" class="component-text">Pinia Store</text>
+    <text x="1160" y="170" text-anchor="middle" class="component-text">全局状态</text>
+  </g>
+  
+  <!-- API网关层 (API Gateway Layer) -->
+  <g id="api-layer">
+    <rect x="100" y="240" width="1200" height="100" rx="10" class="api-layer" opacity="0.1"/>
+    <text x="700" y="265" text-anchor="middle" class="layer-title">API网关层 (API Gateway Layer)</text>
+    
+    <!-- RESTful API -->
+    <rect x="200" y="280" width="180" height="50" rx="5" class="api-layer" opacity="0.3"/>
+    <text x="290" y="300" text-anchor="middle" class="component-title">RESTful API</text>
+    <text x="290" y="315" text-anchor="middle" class="component-text">Django REST Framework</text>
+    
+    <!-- 认证授权 -->
+    <rect x="410" y="280" width="180" height="50" rx="5" class="api-layer" opacity="0.3"/>
+    <text x="500" y="300" text-anchor="middle" class="component-title">认证授权</text>
+    <text x="500" y="315" text-anchor="middle" class="component-text">Token认证 + 权限控制</text>
+    
+    <!-- 请求处理 -->
+    <rect x="620" y="280" width="180" height="50" rx="5" class="api-layer" opacity="0.3"/>
+    <text x="710" y="300" text-anchor="middle" class="component-title">请求处理</text>
+    <text x="710" y="315" text-anchor="middle" class="component-text">参数验证 + 错误处理</text>
+    
+    <!-- 响应格式化 -->
+    <rect x="830" y="280" width="180" height="50" rx="5" class="api-layer" opacity="0.3"/>
+    <text x="920" y="300" text-anchor="middle" class="component-title">响应格式化</text>
+    <text x="920" y="315" text-anchor="middle" class="component-text">JSON序列化 + 分页</text>
+    
+    <!-- CORS处理 -->
+    <rect x="1040" y="280" width="180" height="50" rx="5" class="api-layer" opacity="0.3"/>
+    <text x="1130" y="300" text-anchor="middle" class="component-title">CORS处理</text>
+    <text x="1130" y="315" text-anchor="middle" class="component-text">跨域支持</text>
+  </g>
+  
+  <!-- 业务逻辑层 (Business Logic Layer) -->
+  <g id="business-layer">
+    <rect x="100" y="380" width="1200" height="140" rx="10" class="business-layer" opacity="0.1"/>
+    <text x="700" y="405" text-anchor="middle" class="layer-title">业务逻辑层 (Business Logic Layer)</text>
+    
+    <!-- 用户管理 -->
+    <rect x="150" y="420" width="160" height="80" rx="5" class="business-layer" opacity="0.3"/>
+    <text x="230" y="440" text-anchor="middle" class="component-title">用户管理</text>
+    <text x="230" y="455" text-anchor="middle" class="component-text">• 用户注册登录</text>
+    <text x="230" y="470" text-anchor="middle" class="component-text">• 个人信息管理</text>
+    <text x="230" y="485" text-anchor="middle" class="component-text">• 地址管理</text>
+    
+    <!-- 商品管理 -->
+    <rect x="330" y="420" width="160" height="80" rx="5" class="business-layer" opacity="0.3"/>
+    <text x="410" y="440" text-anchor="middle" class="component-title">商品管理</text>
+    <text x="410" y="455" text-anchor="middle" class="component-text">• 商品CRUD</text>
+    <text x="410" y="470" text-anchor="middle" class="component-text">• 分类管理</text>
+    <text x="410" y="485" text-anchor="middle" class="component-text">• 库存管理</text>
+    
+    <!-- 订单管理 -->
+    <rect x="510" y="420" width="160" height="80" rx="5" class="business-layer" opacity="0.3"/>
+    <text x="590" y="440" text-anchor="middle" class="component-title">订单管理</text>
+    <text x="590" y="455" text-anchor="middle" class="component-text">• 订单创建</text>
+    <text x="590" y="470" text-anchor="middle" class="component-text">• 状态跟踪</text>
+    <text x="590" y="485" text-anchor="middle" class="component-text">• 支付处理</text>
+    
+    <!-- 购物车管理 -->
+    <rect x="690" y="420" width="160" height="80" rx="5" class="business-layer" opacity="0.3"/>
+    <text x="770" y="440" text-anchor="middle" class="component-title">购物车管理</text>
+    <text x="770" y="455" text-anchor="middle" class="component-text">• 商品添加</text>
+    <text x="770" y="470" text-anchor="middle" class="component-text">• 数量修改</text>
+    <text x="770" y="485" text-anchor="middle" class="component-text">• 清单管理</text>
+    
+    <!-- 评价管理 -->
+    <rect x="870" y="420" width="160" height="80" rx="5" class="business-layer" opacity="0.3"/>
+    <text x="950" y="440" text-anchor="middle" class="component-title">评价管理</text>
+    <text x="950" y="455" text-anchor="middle" class="component-text">• 商品评价</text>
+    <text x="950" y="470" text-anchor="middle" class="component-text">• 评分统计</text>
+    <text x="950" y="485" text-anchor="middle" class="component-text">• 图片上传</text>
+    
+    <!-- 疫苗证明 -->
+    <rect x="1050" y="420" width="160" height="80" rx="5" class="business-layer" opacity="0.3"/>
+    <text x="1130" y="440" text-anchor="middle" class="component-title">疫苗证明</text>
+    <text x="1130" y="455" text-anchor="middle" class="component-text">• 证明管理</text>
+    <text x="1130" y="470" text-anchor="middle" class="component-text">• 有效期检查</text>
+    <text x="1130" y="485" text-anchor="middle" class="component-text">• 证书验证</text>
+  </g>
+  
+  <!-- 数据访问层 (Data Access Layer) -->
+  <g id="data-layer">
+    <rect x="100" y="560" width="1200" height="120" rx="10" class="data-layer" opacity="0.1"/>
+    <text x="700" y="585" text-anchor="middle" class="layer-title">数据访问层 (Data Access Layer)</text>
+    
+    <!-- Django ORM -->
+    <rect x="200" y="600" width="180" height="60" rx="5" class="data-layer" opacity="0.3"/>
+    <text x="290" y="620" text-anchor="middle" class="component-title">Django ORM</text>
+    <text x="290" y="635" text-anchor="middle" class="component-text">对象关系映射</text>
+    <text x="290" y="650" text-anchor="middle" class="component-text">查询优化</text>
+    
+    <!-- 数据模型 -->
+    <rect x="410" y="600" width="180" height="60" rx="5" class="data-layer" opacity="0.3"/>
+    <text x="500" y="620" text-anchor="middle" class="component-title">数据模型</text>
+    <text x="500" y="635" text-anchor="middle" class="component-text">Model定义</text>
+    <text x="500" y="650" text-anchor="middle" class="component-text">关系映射</text>
+    
+    <!-- 数据库连接 -->
+    <rect x="620" y="600" width="180" height="60" rx="5" class="data-layer" opacity="0.3"/>
+    <text x="710" y="620" text-anchor="middle" class="component-title">数据库连接</text>
+    <text x="710" y="635" text-anchor="middle" class="component-text">连接池管理</text>
+    <text x="710" y="650" text-anchor="middle" class="component-text">事务处理</text>
+    
+    <!-- 缓存层 -->
+    <rect x="830" y="600" width="180" height="60" rx="5" class="data-layer" opacity="0.3"/>
+    <text x="920" y="620" text-anchor="middle" class="component-title">缓存层</text>
+    <text x="920" y="635" text-anchor="middle" class="component-text">Redis缓存</text>
+    <text x="920" y="650" text-anchor="middle" class="component-text">会话存储</text>
+    
+    <!-- 文件存储 -->
+    <rect x="1040" y="600" width="180" height="60" rx="5" class="data-layer" opacity="0.3"/>
+    <text x="1130" y="620" text-anchor="middle" class="component-title">文件存储</text>
+    <text x="1130" y="635" text-anchor="middle" class="component-text">媒体文件</text>
+    <text x="1130" y="650" text-anchor="middle" class="component-text">静态资源</text>
+  </g>
+  
+  <!-- 基础设施层 (Infrastructure Layer) -->
+  <g id="infrastructure-layer">
+    <rect x="100" y="720" width="1200" height="100" rx="10" class="infrastructure-layer" opacity="0.1"/>
+    <text x="700" y="745" text-anchor="middle" class="layer-title">基础设施层 (Infrastructure Layer)</text>
+    
+    <!-- 数据库 -->
+    <rect x="200" y="760" width="150" height="50" rx="5" class="infrastructure-layer" opacity="0.3"/>
+    <text x="275" y="780" text-anchor="middle" class="component-title">数据库</text>
+    <text x="275" y="795" text-anchor="middle" class="component-text">SQLite/PostgreSQL</text>
+    
+    <!-- Web服务器 -->
+    <rect x="380" y="760" width="150" height="50" rx="5" class="infrastructure-layer" opacity="0.3"/>
+    <text x="455" y="780" text-anchor="middle" class="component-title">Web服务器</text>
+    <text x="455" y="795" text-anchor="middle" class="component-text">Django Dev Server</text>
+    
+    <!-- 前端服务器 -->
+    <rect x="560" y="760" width="150" height="50" rx="5" class="infrastructure-layer" opacity="0.3"/>
+    <text x="635" y="780" text-anchor="middle" class="component-title">前端服务器</text>
+    <text x="635" y="795" text-anchor="middle" class="component-text">Vite Dev Server</text>
+    
+    <!-- 操作系统 -->
+    <rect x="740" y="760" width="150" height="50" rx="5" class="infrastructure-layer" opacity="0.3"/>
+    <text x="815" y="780" text-anchor="middle" class="component-title">操作系统</text>
+    <text x="815" y="795" text-anchor="middle" class="component-text">Windows/Linux</text>
+    
+    <!-- 开发工具 -->
+    <rect x="920" y="760" width="150" height="50" rx="5" class="infrastructure-layer" opacity="0.3"/>
+    <text x="995" y="780" text-anchor="middle" class="component-title">开发工具</text>
+    <text x="995" y="795" text-anchor="middle" class="component-text">IDE + Git</text>
+  </g>
+  
+  <!-- 连接线 -->
+  <!-- 表现层到API层 -->
+  <line x1="700" y1="200" x2="700" y2="240" class="connection"/>
+  <text x="720" y="225" class="component-text">HTTP请求</text>
+  
+  <!-- API层到业务层 -->
+  <line x1="700" y1="340" x2="700" y2="380" class="connection"/>
+  <text x="720" y="365" class="component-text">业务调用</text>
+  
+  <!-- 业务层到数据层 -->
+  <line x1="700" y1="520" x2="700" y2="560" class="connection"/>
+  <text x="720" y="545" class="component-text">数据操作</text>
+  
+  <!-- 数据层到基础设施层 -->
+  <line x1="700" y1="680" x2="700" y2="720" class="connection"/>
+  <text x="720" y="705" class="component-text">底层调用</text>
+  
+  <!-- 双向数据流 -->
+  <line x1="1350" y1="140" x2="1350" y2="780" class="bidirectional"/>
+  <text x="1360" y="460" class="component-text" transform="rotate(90 1360 460)">数据流</text>
+  
+  <!-- 架构特点说明 -->
+  <g id="features">
+    <rect x="50" y="850" width="1300" height="40" rx="5" fill="none" stroke="#bdc3c7" stroke-width="1"/>
+    <text x="700" y="870" text-anchor="middle" class="component-title">架构特点</text>
+    <text x="200" y="885" class="component-text">• 分层架构，职责清晰</text>
+    <text x="400" y="885" class="component-text">• 前后端分离</text>
+    <text x="550" y="885" class="component-text">• RESTful API设计</text>
+    <text x="720" y="885" class="component-text">• 响应式前端</text>
+    <text x="850" y="885" class="component-text">• ORM数据访问</text>
+    <text x="1000" y="885" class="component-text">• 模块化设计</text>
+    <text x="1150" y="885" class="component-text">• 可扩展架构</text>
+  </g>
+</svg>

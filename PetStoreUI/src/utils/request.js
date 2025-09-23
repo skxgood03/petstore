@@ -4,7 +4,7 @@ import router from '@/router'
 import { useUserStore } from '@/stores/user'
 
 const service = axios.create({
-  baseURL: 'http://localhost:8085',
+  baseURL: 'http://8.133.192.180:8085',
   timeout: 60000,
   withCredentials: true
 })
@@ -38,7 +38,9 @@ service.interceptors.request.use(
 // 响应拦截器
 service.interceptors.response.use(
   response => {
+    console.log('响应拦截器 - 原始响应:', response)
     const res = response.data
+    console.log('响应拦截器 - 返回数据:', res)
     return res
   },
   error => {

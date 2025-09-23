@@ -19,19 +19,24 @@
         <!-- 筛选栏 -->
         <div class="filter-bar">
           <div class="filter-left">
-            <el-select
-              v-model="filters.category"
-              placeholder="选择分类"
-              clearable
-              @change="handleFilterChange"
-            >
-              <el-option
-                v-for="category in categories"
-                :key="category.id"
-                :label="category.name"
-                :value="category.id"
-              />
-            </el-select>
+            <!-- 多级分类筛选 -->
+            <div class="category-filter">
+              <el-cascader
+                v-model="filters.categoryPath"
+                :options="categoryTree"
+                :props="cascaderProps"
+                placeholder="选择分类"
+                clearable
+                filterable
+                @change="handleCategoryChange"
+                style="width: 250px;"
+              >
+                <template #default="{ node, data }">
+                  <span>{{ data.name }}</span>
+                  <span v-if="data.product_count" class="category-count">({{ data.product_count }})</span>
+                </template>
+              </el-cascader>
+            </div>
             
             <el-input
               v-model="filters.search"
@@ -61,6 +66,35 @@
           </div>
         </div>
 
+        <!-- 当前筛选条件显示 -->
+        <div class="filter-tags" v-if="hasActiveFilters">
+          <span class="filter-label">当前筛选：</span>
+          <el-tag
+            v-if="currentCategoryName"
+            closable
+            @close="clearCategoryFilter"
+            type="primary"
+          >
+            分类：{{ currentCategoryName }}
+          </el-tag>
+          <el-tag
+            v-if="filters.search"
+            closable
+            @close="clearSearchFilter"
+            type="success"
+          >
+            搜索：{{ filters.search }}
+          </el-tag>
+          <el-button
+            v-if="hasActiveFilters"
+            type="text"
+            size="small"
+            @click="clearAllFilters"
+            class="clear-all-btn"
+          >
+            清空所有筛选
+          </el-button>
+        </div>
         <!-- 商品列表 -->
         <div class="product-grid" v-loading="loading">
           <div
@@ -124,8 +158,8 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 import productApi from '@/api/product'
@@ -133,12 +167,14 @@ import { useCartStore } from '@/stores/cart'
 import AppHeader from '@/components/Layout/AppHeader.vue'
 
 const router = useRouter()
+const route = useRoute()
 const cartStore = useCartStore()
 
 // 响应式数据
 const loading = ref(false)
 const products = ref([])
 const categories = ref([])
+const categoryTree = ref([])
 const currentPage = ref(1)
 const pageSize = ref(12)
 const total = ref(0)
@@ -146,8 +182,44 @@ const total = ref(0)
 // 筛选条件
 const filters = reactive({
   category: '',
+  categoryPath: [],
   search: '',
   sort: 'default'
+})
+
+// 级联选择器配置
+const cascaderProps = {
+  value: 'id',
+  label: 'name',
+  children: 'children',
+  emitPath: true,
+  checkStrictly: false
+}
+
+// 计算属性
+const hasActiveFilters = computed(() => {
+  return filters.categoryPath.length > 0 || filters.search.trim() !== ''
+})
+
+const currentCategoryName = computed(() => {
+  if (filters.categoryPath.length === 0) return ''
+  
+  // 根据categoryPath找到对应的分类名称
+  const findCategoryName = (categories, targetId) => {
+    for (const category of categories) {
+      if (category.id === targetId) {
+        return category.name
+      }
+      if (category.children && category.children.length > 0) {
+        const found = findCategoryName(category.children, targetId)
+        if (found) return found
+      }
+    }
+    return ''
+  }
+  
+  const lastCategoryId = filters.categoryPath[filters.categoryPath.length - 1]
+  return findCategoryName(categoryTree.value, lastCategoryId)
 })
 
 // 获取商品分类
@@ -155,9 +227,63 @@ const getCategories = async () => {
   try {
     const response = await productApi.getCategories()
     categories.value = response.results || response
+    
+    // 构建分类树结构
+    categoryTree.value = buildCategoryTree(categories.value)
   } catch (error) {
     console.error('获取分类失败:', error)
   }
+}
+
+// 构建分类树结构
+const buildCategoryTree = (categories) => {
+  const categoryMap = new Map()
+  const rootCategories = []
+
+  // 创建分类映射
+  categories.forEach(category => {
+    categoryMap.set(category.id, { ...category, children: [] })
+  })
+
+  // 构建树结构
+  categories.forEach(category => {
+    const categoryNode = categoryMap.get(category.id)
+    if (category.parent) {
+      const parent = categoryMap.get(category.parent)
+      if (parent) {
+        parent.children.push(categoryNode)
+      }
+    } else {
+      rootCategories.push(categoryNode)
+    }
+  })
+
+  return rootCategories
+}
+
+// 构建分类路径（从子分类到根分类的完整路径）
+const buildCategoryPath = (targetCategoryId) => {
+  const path = []
+  
+  // 在所有分类中查找目标分类及其父级路径
+  const findCategoryPath = (categories, targetId, currentPath = []) => {
+    for (const category of categories) {
+      const newPath = [...currentPath, category.id]
+      
+      if (category.id === targetId) {
+        return newPath
+      }
+      
+      if (category.children && category.children.length > 0) {
+        const found = findCategoryPath(category.children, targetId, newPath)
+        if (found) return found
+      }
+    }
+    return null
+  }
+  
+  const foundPath = findCategoryPath(categoryTree.value, targetCategoryId)
+  return foundPath || [targetCategoryId]
 }
 
 // 获取商品列表
@@ -167,7 +293,13 @@ const getProducts = async () => {
     const params = {
       page: currentPage.value,
       page_size: pageSize.value,
-      ...filters
+      search: filters.search,
+      sort: filters.sort
+    }
+    
+    // 处理分类筛选
+    if (filters.categoryPath.length > 0) {
+      params.category = filters.categoryPath[filters.categoryPath.length - 1]
     }
     
     // 清理空值参数
@@ -186,6 +318,33 @@ const getProducts = async () => {
   } finally {
     loading.value = false
   }
+}
+
+// 分类选择变化处理
+const handleCategoryChange = (value) => {
+  // value现在是路径数组，直接赋值
+  filters.categoryPath = value || []
+  currentPage.value = 1
+  getProducts()
+}
+
+// 清空筛选条件
+const clearFilters = () => {
+  filters.categoryPath = []
+  filters.search = ''
+  filters.sort = 'default'
+  handleFilterChange()
+}
+
+// 清空单个筛选条件
+const clearCategoryFilter = () => {
+  filters.categoryPath = []
+  handleFilterChange()
+}
+
+const clearSearchFilter = () => {
+  filters.search = ''
+  handleFilterChange()
 }
 
 // 筛选条件变化处理
@@ -223,8 +382,19 @@ const addToCart = async (product) => {
   }
 }
 
-// 监听筛选条件变化
-watch(filters, () => {
+// 监听路由参数变化
+watch(() => route.query, (newQuery) => {
+  if (newQuery.category) {
+    // 构建完整的分类路径
+    const categoryId = parseInt(newQuery.category)
+    const categoryPath = buildCategoryPath(categoryId)
+    filters.categoryPath = categoryPath
+  }
+  handleFilterChange()
+}, { immediate: true })
+
+// 监听筛选条件变化（除了分类，因为分类通过路由处理）
+watch(() => [filters.search, filters.sort], () => {
   // 防抖处理
   clearTimeout(window.searchTimeout)
   window.searchTimeout = setTimeout(() => {
@@ -233,9 +403,17 @@ watch(filters, () => {
 }, { deep: true })
 
 // 组件挂载时获取数据
-onMounted(() => {
-  getCategories()
-  getProducts()
+onMounted(async () => {
+  await getCategories()
+  
+  // 如果路由中有分类ID，设置初始分类
+  if (route.query.category) {
+    const categoryId = parseInt(route.query.category)
+    const categoryPath = buildCategoryPath(categoryId)
+    filters.categoryPath = categoryPath
+  }
+  
+  await getProducts()
 })
 </script>
 
@@ -283,6 +461,53 @@ onMounted(() => {
 .filter-left {
   display: flex;
   align-items: center;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: #e3f2fd;
+  color: #1976d2;
+  border-radius: 16px;
+  font-size: 12px;
+  border: 1px solid #bbdefb;
+}
+
+.filter-tag .el-icon {
+  margin-left: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filter-tag .el-icon:hover {
+  color: #d32f2f;
+}
+
+.clear-all-btn {
+  color: #666;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.clear-all-btn:hover {
+  color: #d32f2f;
+}
+
+.cascader-custom {
+  width: 200px;
 }
 
 .product-grid {

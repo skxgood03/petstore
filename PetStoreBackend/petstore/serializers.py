@@ -2,7 +2,7 @@ from rest_framework import serializers
 from django.contrib.auth import authenticate
 from .models import (
     User, Category, Product, ProductImage, Address, Cart,
-    Order, OrderItem, Review, Banner, BrowseHistory
+    Order, OrderItem, Review, Banner, BrowseHistory, VaccineCertificate
 )
 
 
@@ -333,3 +333,57 @@ class BrowseHistorySerializer(serializers.ModelSerializer):
             history.save()  # 更新 updated_at 时间
         
         return history
+
+
+class VaccineCertificateSerializer(serializers.ModelSerializer):
+    product_name = serializers.CharField(source='product.name', read_only=True)
+    is_expired = serializers.BooleanField(read_only=True)
+    days_until_expiry = serializers.IntegerField(read_only=True)
+    
+    class Meta:
+        model = VaccineCertificate
+        fields = ('id', 'product', 'product_name', 'vaccine_name', 'vaccination_date', 
+                 'expiry_date', 'certificate_number', 'issuing_authority', 'veterinarian',
+                 'notes', 'certificate_image', 'is_active', 'is_expired', 'days_until_expiry',
+                 'created_at', 'updated_at')
+        read_only_fields = ('id', 'created_at', 'updated_at', 'is_expired', 'days_until_expiry')
+
+    def validate_certificate_number(self, value):
+        """验证证书编号的唯一性"""
+        instance = getattr(self, 'instance', None)
+        if VaccineCertificate.objects.filter(certificate_number=value).exclude(pk=instance.pk if instance else None).exists():
+            raise serializers.ValidationError("证书编号已存在")
+        return value
+
+    def validate(self, attrs):
+        """验证接种日期和有效期的逻辑关系"""
+        vaccination_date = attrs.get('vaccination_date')
+        expiry_date = attrs.get('expiry_date')
+        
+        if vaccination_date and expiry_date:
+            if vaccination_date >= expiry_date:
+                raise serializers.ValidationError("有效期必须晚于接种日期")
+        
+        return attrs
+
+
+class VaccineCertificateListSerializer(serializers.ModelSerializer):
+    """用于列表展示的完整序列化器"""
+    product_name = serializers.CharField(source='product.name', read_only=True)
+    is_expired = serializers.BooleanField(read_only=True)
+    days_until_expiry = serializers.IntegerField(read_only=True)
+    
+    class Meta:
+        model = VaccineCertificate
+        fields = ('id', 'product_name', 'vaccine_name', 'vaccination_date', 
+                 'expiry_date', 'certificate_number', 'issuing_authority', 'veterinarian',
+                 'notes', 'certificate_image', 'is_active', 'is_expired', 
+                 'days_until_expiry', 'created_at', 'updated_at')
+
+
+class ProductWithVaccinesSerializer(ProductDetailSerializer):
+    """包含疫苗证明信息的商品详情序列化器"""
+    vaccine_certificates = VaccineCertificateListSerializer(many=True, read_only=True)
+    
+    class Meta(ProductDetailSerializer.Meta):
+        fields = ProductDetailSerializer.Meta.fields + ('vaccine_certificates',)

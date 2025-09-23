@@ -1,0 +1,169 @@
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .state-title { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #2c3e50; }
+      .transition { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .condition { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 10px; fill: #7f8c8d; font-style: italic; }
+      .state-normal { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .state-initial { fill: #2ecc71; stroke: #27ae60; stroke-width: 3; }
+      .state-final { fill: #e74c3c; stroke: #c0392b; stroke-width: 3; }
+      .state-warning { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .transition-arrow { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .transition-success { stroke: #27ae60; stroke-width: 2; fill: none; marker-end: url(#arrowhead-success); }
+      .transition-error { stroke: #e74c3c; stroke-width: 2; fill: none; marker-end: url(#arrowhead-error); }
+      .start-end { fill: #2c3e50; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e" />
+    </marker>
+    <marker id="arrowhead-success" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#27ae60" />
+    </marker>
+    <marker id="arrowhead-error" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="600" y="40" text-anchor="middle" class="title">宠物商店系统 - 订单状态转换图</text>
+  
+  <!-- 开始状态 -->
+  <circle cx="100" cy="100" r="15" class="start-end"/>
+  <text x="100" y="130" text-anchor="middle" class="state-title">开始</text>
+  
+  <!-- 待支付状态 -->
+  <ellipse cx="300" cy="150" rx="80" ry="40" class="state-initial"/>
+  <text x="300" y="145" text-anchor="middle" class="state-title">待支付</text>
+  <text x="300" y="160" text-anchor="middle" class="transition">(PENDING)</text>
+  
+  <!-- 已支付状态 -->
+  <ellipse cx="550" cy="150" rx="80" ry="40" class="state-normal"/>
+  <text x="550" y="145" text-anchor="middle" class="state-title">已支付</text>
+  <text x="550" y="160" text-anchor="middle" class="transition">(PAID)</text>
+  
+  <!-- 已发货状态 -->
+  <ellipse cx="800" cy="150" rx="80" ry="40" class="state-normal"/>
+  <text x="800" y="145" text-anchor="middle" class="state-title">已发货</text>
+  <text x="800" y="160" text-anchor="middle" class="transition">(SHIPPED)</text>
+  
+  <!-- 已完成状态 -->
+  <ellipse cx="1050" cy="150" rx="80" ry="40" class="state-final"/>
+  <text x="1050" y="145" text-anchor="middle" class="state-title">已完成</text>
+  <text x="1050" y="160" text-anchor="middle" class="transition">(COMPLETED)</text>
+  
+  <!-- 已取消状态 -->
+  <ellipse cx="300" cy="350" rx="80" ry="40" class="state-warning"/>
+  <text x="300" y="345" text-anchor="middle" class="state-title">已取消</text>
+  <text x="300" y="360" text-anchor="middle" class="transition">(CANCELLED)</text>
+  
+  <!-- 退款中状态 -->
+  <ellipse cx="550" cy="350" rx="80" ry="40" class="state-warning"/>
+  <text x="550" y="345" text-anchor="middle" class="state-title">退款中</text>
+  <text x="550" y="360" text-anchor="middle" class="transition">(REFUNDING)</text>
+  
+  <!-- 已退款状态 -->
+  <ellipse cx="800" cy="350" rx="80" ry="40" class="state-final"/>
+  <text x="800" y="345" text-anchor="middle" class="state-title">已退款</text>
+  <text x="800" y="360" text-anchor="middle" class="transition">(REFUNDED)</text>
+  
+  <!-- 支付失败状态 -->
+  <ellipse cx="300" cy="500" rx="80" ry="40" class="state-final"/>
+  <text x="300" y="495" text-anchor="middle" class="state-title">支付失败</text>
+  <text x="300" y="510" text-anchor="middle" class="transition">(FAILED)</text>
+  
+  <!-- 结束状态 -->
+  <circle cx="1100" cy="600" r="15" class="start-end"/>
+  <circle cx="1100" cy="600" r="10" class="start-end"/>
+  <text x="1100" y="630" text-anchor="middle" class="state-title">结束</text>
+  
+  <!-- 状态转换箭头 -->
+  <!-- 开始 -> 待支付 -->
+  <path d="M 115 100 Q 200 100 220 150" class="transition-arrow"/>
+  <text x="170" y="115" class="transition">创建订单</text>
+  
+  <!-- 待支付 -> 已支付 -->
+  <line x1="380" y1="150" x2="470" y2="150" class="transition-success"/>
+  <text x="425" y="140" text-anchor="middle" class="transition">支付成功</text>
+  <text x="425" y="170" text-anchor="middle" class="condition">[支付验证通过]</text>
+  
+  <!-- 已支付 -> 已发货 -->
+  <line x1="630" y1="150" x2="720" y2="150" class="transition-success"/>
+  <text x="675" y="140" text-anchor="middle" class="transition">商家发货</text>
+  <text x="675" y="170" text-anchor="middle" class="condition">[库存充足]</text>
+  
+  <!-- 已发货 -> 已完成 -->
+  <line x1="880" y1="150" x2="970" y2="150" class="transition-success"/>
+  <text x="925" y="140" text-anchor="middle" class="transition">确认收货</text>
+  <text x="925" y="170" text-anchor="middle" class="condition">[用户确认/自动确认]</text>
+  
+  <!-- 待支付 -> 已取消 -->
+  <path d="M 280 190 Q 280 270 280 310" class="transition-error"/>
+  <text x="250" y="250" class="transition">取消订单</text>
+  <text x="250" y="265" class="condition">[超时/用户取消]</text>
+  
+  <!-- 待支付 -> 支付失败 -->
+  <path d="M 260 190 Q 200 350 260 460" class="transition-error"/>
+  <text x="200" y="325" class="transition">支付失败</text>
+  <text x="200" y="340" class="condition">[支付异常]</text>
+  
+  <!-- 已支付 -> 退款中 -->
+  <line x1="550" y1="190" x2="550" y2="310" class="transition-error"/>
+  <text x="580" y="250" class="transition">申请退款</text>
+  <text x="580" y="265" class="condition">[用户申请]</text>
+  
+  <!-- 已发货 -> 退款中 -->
+  <path d="M 780 190 Q 700 270 630 350" class="transition-error"/>
+  <text x="700" y="270" class="transition">退货退款</text>
+  <text x="700" y="285" class="condition">[商品问题]</text>
+  
+  <!-- 退款中 -> 已退款 -->
+  <line x1="630" y1="350" x2="720" y2="350" class="transition-success"/>
+  <text x="675" y="340" text-anchor="middle" class="transition">退款完成</text>
+  <text x="675" y="370" text-anchor="middle" class="condition">[退款处理成功]</text>
+  
+  <!-- 各种结束状态到结束点 -->
+  <path d="M 1050 190 Q 1075 400 1100 585" class="transition-arrow"/>
+  <path d="M 380 350 Q 750 500 1085 600" class="transition-arrow"/>
+  <path d="M 880 350 Q 990 475 1085 600" class="transition-arrow"/>
+  <path d="M 380 500 Q 750 550 1085 600" class="transition-arrow"/>
+  
+  <!-- 图例说明 -->
+  <g id="legend">
+    <rect x="50" y="600" width="400" height="150" rx="10" fill="none" stroke="#bdc3c7" stroke-width="2"/>
+    <text x="250" y="625" text-anchor="middle" class="state-title">状态说明</text>
+    
+    <ellipse cx="100" cy="650" rx="30" ry="15" class="state-initial"/>
+    <text x="150" y="655" class="transition">初始状态</text>
+    
+    <ellipse cx="100" cy="680" rx="30" ry="15" class="state-normal"/>
+    <text x="150" y="685" class="transition">正常状态</text>
+    
+    <ellipse cx="100" cy="710" rx="30" ry="15" class="state-warning"/>
+    <text x="150" y="715" class="transition">警告状态</text>
+    
+    <ellipse cx="100" cy="740" rx="30" ry="15" class="state-final"/>
+    <text x="150" y="745" class="transition">终止状态</text>
+    
+    <line x1="250" y1="650" x2="300" y2="650" class="transition-success"/>
+    <text x="320" y="655" class="transition">成功转换</text>
+    
+    <line x1="250" y1="680" x2="300" y2="680" class="transition-error"/>
+    <text x="320" y="685" class="transition">异常转换</text>
+    
+    <line x1="250" y1="710" x2="300" y2="710" class="transition-arrow"/>
+    <text x="320" y="715" class="transition">普通转换</text>
+  </g>
+  
+  <!-- 业务规则说明 -->
+  <g id="business-rules">
+    <rect x="500" y="600" width="650" height="150" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+    <text x="825" y="625" text-anchor="middle" class="state-title">业务规则说明</text>
+    
+    <text x="520" y="650" class="transition">• 订单创建后默认为"待支付"状态，30分钟内未支付自动取消</text>
+    <text x="520" y="670" class="transition">• 支付成功后订单状态变为"已支付"，等待商家发货</text>
+    <text x="520" y="690" class="transition">• 商家发货后状态变为"已发货"，用户可跟踪物流信息</text>
+    <text x="520" y="710" class="transition">• 用户确认收货或7天后自动确认，订单状态变为"已完成"</text>
+    <text x="520" y="730" class="transition">• 任何阶段用户都可申请退款，进入相应的退款流程</text>
+  </g>
+</svg>

@@ -1,17 +1,17 @@
 import request from '@/utils/request'
 
 const adminApi = {
-  // 统计数据
+  // 仪表板统计
   getStats() {
     return request({
-      url: '/api/admin/stats',
+      url: '/api/admin/stats/',
       method: 'get'
     })
   },
 
   getRecentOrders() {
     return request({
-      url: '/api/admin/recent-orders',
+      url: '/api/admin/recent-orders/',
       method: 'get'
     })
   },
@@ -19,7 +19,7 @@ const adminApi = {
   // 用户管理
   getUserList(params) {
     return request({
-      url: '/api/admin/users',
+      url: '/api/admin/users/',
       method: 'get',
       params
     })
@@ -27,7 +27,7 @@ const adminApi = {
 
   createUser(data) {
     return request({
-      url: '/api/admin/users',
+      url: '/api/admin/users/',
       method: 'post',
       data
     })
@@ -59,7 +59,7 @@ const adminApi = {
   // 订单管理
   getOrderList(params) {
     return request({
-      url: '/api/admin/orders',
+      url: '/api/admin/orders/',
       method: 'get',
       params
     })
@@ -83,16 +83,24 @@ const adminApi = {
 
   // 商品管理
   getProductList(params) {
+    console.log('getProductList - 请求参数:', params)
+    const requestParams = {
+      ...params,
+      // 如果有search参数，将其映射为name参数
+      name: params?.search || params?.name
+    }
+    console.log('getProductList - 最终请求参数:', requestParams)
+    
     return request({
-      url: '/api/admin/products',
+      url: '/api/admin/products/',
       method: 'get',
-      params
+      params: requestParams
     })
   },
 
   createProduct(data) {
     return request({
-      url: '/api/admin/products',
+      url: '/api/admin/products/',
       method: 'post',
       data
     })
@@ -130,17 +138,17 @@ const adminApi = {
     })
   },
 
-  // 商品分类管理
+  // 分类管理
   getCategoryList() {
     return request({
-      url: '/api/admin/categories',
+      url: '/api/admin/categories/',
       method: 'get'
     })
   },
 
   createCategory(data) {
     return request({
-      url: '/api/admin/categories',
+      url: '/api/admin/categories/',
       method: 'post',
       data
     })
@@ -165,7 +173,7 @@ const adminApi = {
   // 轮播图管理
   getBannerList(params) {
     return request({
-      url: '/api/admin/banners',
+      url: '/api/admin/banners/',
       method: 'get',
       params
     })
@@ -173,7 +181,7 @@ const adminApi = {
 
   createBanner(data) {
     return request({
-      url: '/api/admin/banners',
+      url: '/api/admin/banners/',
       method: 'post',
       data
     })
@@ -224,6 +232,60 @@ const adminApi = {
       url: `/api/admin/orders/${orderId}/status/`,
       method: 'post',
       data: { status }
+    })
+  },
+
+  // 疫苗证明管理
+  getVaccineCertificateList(params) {
+    return request({
+      url: '/api/admin/vaccine-certificates/',
+      method: 'get',
+      params
+    })
+  },
+
+  createVaccineCertificate(data) {
+    return request({
+      url: '/api/admin/vaccine-certificates/',
+      method: 'post',
+      data
+    })
+  },
+
+  getVaccineCertificateDetail(id) {
+    return request({
+      url: `/api/admin/vaccine-certificates/${id}/`,
+      method: 'get'
+    })
+  },
+
+  updateVaccineCertificate(id, data) {
+    return request({
+      url: `/api/admin/vaccine-certificates/${id}/`,
+      method: 'put',
+      data
+    })
+  },
+
+  deleteVaccineCertificate(id) {
+    return request({
+      url: `/api/admin/vaccine-certificates/${id}/`,
+      method: 'delete'
+    })
+  },
+
+  toggleVaccineCertificateStatus(id, isActive) {
+    return request({
+      url: `/api/admin/vaccine-certificates/${id}/toggle-status/`,
+      method: 'patch',
+      data: { is_active: isActive }
+    })
+  },
+
+  getVaccineCertificatesByProduct(productId) {
+    return request({
+      url: `/api/admin/vaccine-certificates/by-product/${productId}/`,
+      method: 'get'
     })
   }
 }

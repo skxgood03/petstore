@@ -31,4 +31,10 @@ urlpatterns = [
     path('banners/', admin_views.admin_banners, name='admin-banners'),
     path('banners/<int:banner_id>/', admin_views.admin_banner_detail, name='admin-banner-detail'),
     path('banners/<int:banner_id>/toggle-status/', admin_views.admin_toggle_banner_status, name='admin-toggle-banner-status'),
+    
+    # 疫苗证明管理
+    path('vaccine-certificates/', admin_views.admin_vaccine_certificates, name='admin-vaccine-certificates'),
+    path('vaccine-certificates/<int:certificate_id>/', admin_views.admin_vaccine_certificate_detail, name='admin-vaccine-certificate-detail'),
+    path('vaccine-certificates/<int:certificate_id>/toggle-status/', admin_views.admin_toggle_vaccine_certificate_status, name='admin-toggle-vaccine-certificate-status'),
+    path('products/<int:product_id>/vaccine-certificates/', admin_views.admin_vaccine_certificates_by_product, name='admin-vaccine-certificates-by-product'),
 ]
